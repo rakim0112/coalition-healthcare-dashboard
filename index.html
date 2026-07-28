@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tech.Care healthcare dashboard displaying patient diagnosis information.">
+  <title>Tech.Care | Patient Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="header-shell">
+    <div class="top-nav">
+      <a class="logo" href="#" aria-label="Tech Care home">
+        <span class="logo-shape" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span>Tech.<strong>Care</strong></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="main-nav">
+          <li><a href="#"><span aria-hidden="true">⌂</span> Overview</a></li>
+          <li><a class="active" href="#"><span aria-hidden="true">♙</span> Patients</a></li>
+          <li><a href="#"><span aria-hidden="true">▣</span> Schedule</a></li>
+          <li><a href="#"><span aria-hidden="true">□</span> Message</a></li>
+          <li><a href="#"><span aria-hidden="true">▤</span> Transactions</a></li>
+        </ul>
+      </nav>
+
+      <div class="doctor-block">
+        <img
+          src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/senior-woman-doctor.png"
+          alt=""
+          class="doctor-photo"
+        >
+        <div class="doctor-copy">
+          <strong>Dr. Jose Simmons</strong>
+          <span>General Practitioner</span>
+        </div>
+        <span class="doctor-divider" aria-hidden="true"></span>
+        <button type="button" aria-label="Settings">⚙</button>
+        <button type="button" aria-label="More options">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard">
+    <aside class="card patients-card" aria-labelledby="patients-title">
+      <div class="card-title-row">
+        <h1 id="patients-title">Patients</h1>
+        <button type="button" class="icon-button" aria-label="Search patients">⌕</button>
+      </div>
+
+      <div class="patient-list" aria-label="Patient list">
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/emily-williams.png" alt="">
+          <div><strong>Emily Williams</strong><span>Female, 18</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/ryan-johnson.png" alt="">
+          <div><strong>Ryan Johnson</strong><span>Male, 45</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/brandon-mitchell.png" alt="">
+          <div><strong>Brandon Mitchell</strong><span>Male, 36</span></div><b>•••</b>
+        </article>
+        <article class="patient-item selected" aria-current="true">
+          <img id="sidebar-jessica-image" src="" alt="">
+          <div><strong>Jessica Taylor</strong><span>Female, 28</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/samantha-johnson.png" alt="">
+          <div><strong>Samantha Johnson</strong><span>Female, 56</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/ashley-martinez.png" alt="">
+          <div><strong>Ashley Martinez</strong><span>Female, 54</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/olivia-brown.png" alt="">
+          <div><strong>Olivia Brown</strong><span>Female, 32</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/tyler-davis.png" alt="">
+          <div><strong>Tyler Davis</strong><span>Male, 19</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/kevin-anderson.png" alt="">
+          <div><strong>Kevin Anderson</strong><span>Male, 30</span></div><b>•••</b>
+        </article>
+        <article class="patient-item">
+          <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/dylan-thompson.png" alt="">
+          <div><strong>Dylan Thompson</strong><span>Male, 36</span></div><b>•••</b>
+        </article>
+      </div>
+    </aside>
+
+    <section class="center-column" aria-label="Jessica Taylor diagnosis information">
+      <article class="card diagnosis-card">
+        <h2>Diagnosis History</h2>
+
+        <section class="blood-pressure-card" aria-labelledby="blood-pressure-title">
+          <div class="chart-area">
+            <div class="chart-toolbar">
+              <h3 id="blood-pressure-title">Blood Pressure</h3>
+              <span>Last 6 months⌄</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="blood-pressure-chart" aria-label="Jessica Taylor blood pressure for the last six months"></canvas>
+            </div>
+          </div>
+
+          <aside class="chart-summary" aria-label="Latest blood pressure values">
+            <div class="pressure-stat">
+              <p><span class="legend-dot systolic"></span><strong>Systolic</strong></p>
+              <b id="systolic-value">—</b>
+              <small id="systolic-level">—</small>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="pressure-stat">
+              <p><span class="legend-dot diastolic"></span><strong>Diastolic</strong></p>
+              <b id="diastolic-value">—</b>
+              <small id="diastolic-level">—</small>
+            </div>
+          </aside>
+        </section>
+
+        <div class="vitals">
+          <article class="vital-card respiratory">
+            <div class="vital-icon">
+              <span aria-hidden="true">♧</span>
+            </div>
+            <p>Respiratory Rate</p>
+            <strong><span id="respiratory-value">—</span> bpm</strong>
+            <small id="respiratory-level">—</small>
+          </article>
+
+          <article class="vital-card temperature">
+            <div class="vital-icon">
+              <span aria-hidden="true">♨</span>
+            </div>
+            <p>Temperature</p>
+            <strong><span id="temperature-value">—</span>°F</strong>
+            <small id="temperature-level">—</small>
+          </article>
+
+          <article class="vital-card heart-rate">
+            <div class="vital-icon">
+              <span aria-hidden="true">♡</span>
+            </div>
+            <p>Heart Rate</p>
+            <strong><span id="heart-rate-value">—</span> bpm</strong>
+            <small id="heart-rate-level">—</small>
+          </article>
+        </div>
+      </article>
+
+      <article class="card diagnostic-card">
+        <h2>Diagnostic List</h2>
+        <div class="diagnostic-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Problem/Diagnosis</th>
+                <th scope="col">Description</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="diagnostic-table-body">
+              <tr><td colspan="3">Loading patient data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <aside class="right-column">
+      <article class="card profile-card">
+        <img id="profile-image" class="profile-image" src="" alt="">
+        <h2 id="patient-name">Jessica Taylor</h2>
+
+        <dl class="profile-details">
+          <div>
+            <dt><span class="detail-icon" aria-hidden="true">▣</span> Date Of Birth</dt>
+            <dd id="date-of-birth">—</dd>
+          </div>
+          <div>
+            <dt><span class="detail-icon" aria-hidden="true">♀</span> Gender</dt>
+            <dd id="gender">—</dd>
+          </div>
+          <div>
+            <dt><span class="detail-icon" aria-hidden="true">⌕</span> Contact Info.</dt>
+            <dd id="phone-number">—</dd>
+          </div>
+          <div>
+            <dt><span class="detail-icon" aria-hidden="true">⌕</span> Emergency Contacts</dt>
+            <dd id="emergency-contact">—</dd>
+          </div>
+          <div>
+            <dt><span class="detail-icon" aria-hidden="true">◇</span> Insurance Provider</dt>
+            <dd id="insurance-type">—</dd>
+          </div>
+        </dl>
+
+        <button type="button" class="primary-button">Show All Information</button>
+      </article>
+
+      <article class="card lab-card">
+        <h2>Lab Results</h2>
+        <ul id="lab-results">
+          <li>Loading lab results…</li>
+        </ul>
+      </article>
+    </aside>
+  </main>
+
+  <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+</body>
+</html>
